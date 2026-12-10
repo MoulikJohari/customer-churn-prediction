@@ -49,7 +49,7 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
             title: "1 · Predict",
@@ -57,12 +57,17 @@ export default function HomePage() {
             href: "/predict",
           },
           {
-            title: "2 · Explore",
+            title: "2 · Batch",
+            body: "Upload a CSV of customers, rank them all by churn risk and download the results.",
+            href: "/batch",
+          },
+          {
+            title: "3 · Explore",
             body: "See how contract type, internet service, payment method and tenure relate to churn.",
             href: "/insights",
           },
           {
-            title: "3 · Evaluate",
+            title: "4 · Evaluate",
             body: `Compare Logistic Regression, Random Forest and Gradient Boosting on ${metrics.test_size.toLocaleString("en-US")} held-out customers.`,
             href: "/performance",
           },

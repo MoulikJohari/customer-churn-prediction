@@ -10,6 +10,7 @@ import {
   type Customer,
   type Prediction,
 } from "@/lib/model";
+import WhatIf from "@/components/WhatIf";
 
 type FormState = {
   gender: string;
@@ -260,7 +261,7 @@ export default function Predictor() {
 
       <div ref={resultRef} className="scroll-mt-20 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-1">
         {result ? (
-          <Result prediction={result.prediction} customer={result.customer} stale={stale} />
+          <Result key={result.key} prediction={result.prediction} customer={result.customer} stale={stale} />
         ) : (
           <div className="rounded-2xl border border-dashed border-line p-6 text-center text-ink-3">
             <p className="text-lg text-ink-2">No prediction yet</p>
@@ -404,6 +405,8 @@ function Result({ prediction, customer, stale }: { prediction: Prediction; custo
           <span className="font-normal text-ink-3">({highRisk ? "≥" : "<"} 50%)</span>
         </p>
       </section>
+
+      <WhatIf base={customer} baseProbability={probability} />
 
       <section className="rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-semibold text-ink">Top 3 factors for this customer</h2>

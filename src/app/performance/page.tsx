@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { ConfusionMatrices, MetricsBarChart, MetricsTable, RocChart } from "@/components/PerformanceCharts";
+import {
+  ConfusionMatrices,
+  MetricsBarChart,
+  MetricsTable,
+  RocChart,
+  ThresholdExplorer,
+} from "@/components/PerformanceCharts";
 import { Card, PageHeader } from "@/components/ui";
 import { metrics, pct } from "@/lib/data";
 
@@ -32,6 +38,8 @@ export default function PerformancePage() {
         <ConfusionMatrices />
       </section>
 
+      <ThresholdExplorer />
+
       <div className="grid gap-5 md:grid-cols-2">
         <Card>
           <h2 className="text-lg font-semibold text-amber">Why Logistic Regression was selected</h2>
@@ -63,7 +71,8 @@ export default function PerformancePage() {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink-2">
             Possible fixes: <code className="text-ink">class_weight=&quot;balanced&quot;</code>, oversampling with
-            SMOTE, or lowering the 50% decision threshold — each trades some precision for higher recall.
+            SMOTE, or lowering the 50% decision threshold (try the slider above) — each trades some precision for
+            higher recall.
           </p>
         </Card>
       </div>

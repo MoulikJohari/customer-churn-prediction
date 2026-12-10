@@ -7,6 +7,7 @@ import { useState } from "react";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/predict", label: "Predict" },
+  { href: "/batch", label: "Batch" },
   { href: "/insights", label: "Insights" },
   { href: "/performance", label: "Model Performance" },
   { href: "/about", label: "About" },
@@ -35,7 +36,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-ink-2 hover:bg-surface md:hidden"
+          className="rounded-lg p-2 text-ink-2 hover:bg-surface lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -49,7 +50,7 @@ export default function Navbar() {
           </svg>
         </button>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <Link
@@ -66,7 +67,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul className="border-t border-line px-4 pb-4 md:hidden">
+        <ul className="border-t border-line px-4 pb-4 lg:hidden">
           {LINKS.map((l) => (
             <li key={l.href}>
               <Link

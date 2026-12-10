@@ -7,6 +7,8 @@ Outputs (written to ../public/data):
     model.json     Logistic Regression weights, intercept, scaler and encoding info
     metrics.json   Test metrics, confusion matrices and ROC curves for all 3 models
     insights.json  EDA chart data and Gradient Boosting feature importances
+    lr_test_predictions.json  LR test-set probabilities + labels (threshold slider)
+    sample_batch.csv          30 test customers in Telco CSV format (Batch page)
 """
 
 import json
@@ -154,6 +156,27 @@ def export_model(lr, scaler, X, X_raw, X_test, y_test):
     (OUT_DIR / "model.json").write_text(json.dumps(model, indent=2))
 
 
+def export_test_predictions(lr, X_test, y_test):
+    """LR probabilities + true labels for the test set, for the live threshold slider."""
+    proba = lr.predict_proba(X_test)[:, 1]
+    payload = {
+        "model": "Logistic Regression",
+        "n": int(len(y_test)),
+        "y_true": [int(v) for v in y_test],
+        "proba": [round(float(p), 6) for p in proba],
+    }
+    (OUT_DIR / "lr_test_predictions.json").write_text(json.dumps(payload, separators=(",", ":")))
+
+
+def export_sample_batch(X_test, n=30):
+    """First n test-set customers in the original Telco CSV format, for the Batch page."""
+    raw = pd.read_csv(DATA_PATH, dtype=str, keep_default_na=False)
+    # Same row filter as load_and_prepare, so the cleaned index lines up with X_test.index
+    valid = pd.to_numeric(raw["TotalCharges"], errors="coerce").notna()
+    clean = raw[valid].reset_index(drop=True)
+    clean.loc[X_test.index[:n]].to_csv(OUT_DIR / "sample_batch.csv", index=False)
+
+
 def rate_by(df, col, order=None):
     groups = df.groupby(col, observed=True)["Churn"]
     rows = []
@@ -248,7 +271,12 @@ def main():
 
     export_model(models["Logistic Regression"], scaler, X, X_raw, X_test, y_test)
     export_insights(raw, models["Gradient Boosting"], X)
-    print(f"\nExported model.json, metrics.json, insights.json to {OUT_DIR}")
+    export_test_predictions(models["Logistic Regression"], X_test, y_test)
+    export_sample_batch(X_test)
+    print(
+        "\nExported model.json, metrics.json, insights.json, lr_test_predictions.json "
+        f"and sample_batch.csv to {OUT_DIR}"
+    )
 
 
 if __name__ == "__main__":

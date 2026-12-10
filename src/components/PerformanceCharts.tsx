@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -14,6 +15,8 @@ import {
 import { axisProps, cursorFill, GRID, Legend, TooltipBox } from "@/components/chartKit";
 import { Card, ChartCard } from "@/components/ui";
 import { METRIC_KEYS, metrics, MODEL_COLORS, MODEL_NAMES, pct, type MetricKey } from "@/lib/data";
+import { metricsAtThreshold } from "@/lib/threshold";
+import lrTest from "@data/lr_test_predictions.json";
 
 const models = metrics.models;
 const SELECTED = metrics.selected_model;
@@ -196,16 +199,17 @@ export function RocChart() {
   );
 }
 
-function ConfusionMatrix({ name }: { name: string }) {
-  const { tn, fp, fn, tp } = models[name].confusion_matrix;
-  const max = Math.max(tn, fp, fn, tp);
+type Counts = { tn: number; fp: number; fn: number; tp: number };
+
+function MatrixGrid({ tn, fp, fn, tp }: Counts) {
+  const max = Math.max(tn, fp, fn, tp, 1);
   const cell = (value: number, correct: boolean, code: string, meaning: string) => {
     const alpha = 0.22 + 0.45 * (value / max);
     const rgb = correct ? "143 211 182" : "231 111 81";
     return (
       <div
         className="rounded-lg p-3 text-center"
-        style={{ background: `rgb(${rgb} / ${alpha.toFixed(2)})` }}
+        style={{ background: `rgb(${rgb} / ${alpha.toFixed(2)})`, transition: "background 200ms" }}
         title={`${meaning}: ${value}`}
       >
         <p className="text-2xl font-bold tabular-nums text-ink">{value}</p>
@@ -217,12 +221,7 @@ function ConfusionMatrix({ name }: { name: string }) {
   };
 
   return (
-    <Card className={name === SELECTED ? "border-amber/60" : ""}>
-      <h3 className="flex items-center gap-2 font-semibold text-ink">
-        <span className="h-3 w-3 rounded-sm" style={{ background: MODEL_COLORS[name] }} aria-hidden />
-        {name}
-      </h3>
-      <div className="mt-4 grid grid-cols-[auto_1fr_1fr] gap-1.5 text-xs">
+    <div className="grid grid-cols-[auto_1fr_1fr] gap-1.5 text-xs">
         <span />
         <span className="pb-1 text-center text-ink-3">Pred. stay</span>
         <span className="pb-1 text-center text-ink-3">Pred. churn</span>
@@ -232,9 +231,111 @@ function ConfusionMatrix({ name }: { name: string }) {
         <span className="flex items-center pr-1 text-ink-3 [writing-mode:vertical-rl] rotate-180">Actual churn</span>
         {cell(fn, false, "FN", "missed")}
         {cell(tp, true, "TP", "caught")}
-      </div>
+    </div>
+  );
+}
+
+function ConfusionMatrix({ name }: { name: string }) {
+  const { tn, fp, fn, tp } = models[name].confusion_matrix;
+  return (
+    <Card className={name === SELECTED ? "border-amber/60" : ""}>
+      <h3 className="mb-4 flex items-center gap-2 font-semibold text-ink">
+        <span className="h-3 w-3 rounded-sm" style={{ background: MODEL_COLORS[name] }} aria-hidden />
+        {name}
+      </h3>
+      <MatrixGrid tn={tn} fp={fp} fn={fn} tp={tp} />
       <p className="mt-3 text-xs text-ink-3">
         Caught {tp} of {tp + fn} churners · {fp} false alarms
+      </p>
+    </Card>
+  );
+}
+
+const BASELINE = metricsAtThreshold(lrTest.proba, lrTest.y_true, 0.5);
+
+export function ThresholdExplorer() {
+  const [threshold, setThreshold] = useState(0.5);
+  const m = useMemo(() => metricsAtThreshold(lrTest.proba, lrTest.y_true, threshold), [threshold]);
+
+  const tiles = [
+    { key: "precision", label: "Precision", hint: "of flagged customers who really churn" },
+    { key: "recall", label: "Recall", hint: "of churners the model catches" },
+    { key: "f1", label: "F1-score", hint: "balance of precision and recall" },
+    { key: "accuracy", label: "Accuracy", hint: "of all predictions correct" },
+  ] as const;
+
+  return (
+    <Card className="border-amber/40">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-xl font-semibold text-ink">Decision threshold — Logistic Regression</h2>
+        <p className="text-sm text-ink-3">Live on the {lrTest.n.toLocaleString("en-US")} real test customers</p>
+      </div>
+
+      <div className="mt-5">
+        <div className="flex items-center justify-between text-sm">
+          <label htmlFor="threshold" className="text-ink-2">
+            Flag a customer as churn when probability ≥
+          </label>
+          <span className="text-2xl font-bold tabular-nums text-amber">{threshold.toFixed(2)}</span>
+        </div>
+        <input
+          id="threshold"
+          type="range"
+          min={0.1}
+          max={0.9}
+          step={0.01}
+          value={threshold}
+          onChange={(e) => setThreshold(Number(e.target.value))}
+          className="mt-2 h-2 w-full cursor-pointer"
+        />
+        <div className="mt-1 flex justify-between text-xs text-ink-3">
+          <span>0.10 · catch more churners</span>
+          <button
+            type="button"
+            onClick={() => setThreshold(0.5)}
+            className="rounded px-1.5 font-semibold hover:text-amber"
+          >
+            Reset to 0.50
+          </button>
+          <span>0.90 · fewer false alarms</span>
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_minmax(0,340px)]">
+        <div className="grid grid-cols-2 gap-3 self-start">
+          {tiles.map((t) => {
+            const value = m[t.key];
+            const delta = (value - BASELINE[t.key]) * 100;
+            // Precision (and so F1) is undefined when nobody is flagged as churn
+            const undefinedMetric = m.tp + m.fp === 0 && (t.key === "precision" || t.key === "f1");
+            return (
+              <div key={t.key} className="rounded-xl bg-surface-2 p-4">
+                <p className="text-sm text-ink-2">{t.label}</p>
+                <p className="mt-1 text-3xl font-bold tabular-nums text-ink">{undefinedMetric ? "n/a" : pct(value)}</p>
+                <p className="mt-1 text-xs tabular-nums text-ink-3">
+                  {undefinedMetric
+                    ? "no customers flagged at this threshold"
+                    : Math.abs(delta) < 0.005
+                      ? "same as at 0.50"
+                      : `${delta > 0 ? "▲ +" : "▼ −"}${Math.abs(delta).toFixed(2)} pts vs 0.50`}
+                </p>
+                <p className="mt-1 text-xs text-ink-3">{t.hint}</p>
+              </div>
+            );
+          })}
+        </div>
+        <div>
+          <MatrixGrid tn={m.tn} fp={m.fp} fn={m.fn} tp={m.tp} />
+          <p className="mt-3 text-xs text-ink-3">
+            Caught {m.tp} of {m.tp + m.fn} churners · {m.fp} false alarms
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-5 border-l-2 border-amber pl-3 text-sm leading-relaxed text-ink-2">
+        <strong className="text-ink">Precision–recall trade-off:</strong> lowering the threshold flags more customers,
+        so recall rises (fewer missed churners) but precision falls (more retention offers wasted on customers who
+        would have stayed) — and raising it does the opposite.
       </p>
     </Card>
   );
