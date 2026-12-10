@@ -1,0 +1,205 @@
+{
+  "source": "IBM Telco Customer Churn, full dataset (7,043 rows)",
+  "total_customers": 7043,
+  "churn_counts": {
+    "churned": 1869,
+    "stayed": 5174
+  },
+  "churn_rate": 26.54,
+  "by_contract": [
+    {
+      "group": "Month-to-month",
+      "customers": 3875,
+      "churned": 1655,
+      "churn_rate": 42.71
+    },
+    {
+      "group": "One year",
+      "customers": 1473,
+      "churned": 166,
+      "churn_rate": 11.27
+    },
+    {
+      "group": "Two year",
+      "customers": 1695,
+      "churned": 48,
+      "churn_rate": 2.83
+    }
+  ],
+  "by_internet_service": [
+    {
+      "group": "DSL",
+      "customers": 2421,
+      "churned": 459,
+      "churn_rate": 18.96
+    },
+    {
+      "group": "Fiber optic",
+      "customers": 3096,
+      "churned": 1297,
+      "churn_rate": 41.89
+    },
+    {
+      "group": "No",
+      "customers": 1526,
+      "churned": 113,
+      "churn_rate": 7.4
+    }
+  ],
+  "by_payment_method": [
+    {
+      "group": "Electronic check",
+      "customers": 2365,
+      "churned": 1071,
+      "churn_rate": 45.29
+    },
+    {
+      "group": "Mailed check",
+      "customers": 1612,
+      "churned": 308,
+      "churn_rate": 19.11
+    },
+    {
+      "group": "Bank transfer (automatic)",
+      "customers": 1544,
+      "churned": 258,
+      "churn_rate": 16.71
+    },
+    {
+      "group": "Credit card (automatic)",
+      "customers": 1522,
+      "churned": 232,
+      "churn_rate": 15.24
+    }
+  ],
+  "by_tenure_group": [
+    {
+      "group": "0-12 months",
+      "customers": 2186,
+      "churned": 1037,
+      "churn_rate": 47.44
+    },
+    {
+      "group": "13-24 months",
+      "customers": 1024,
+      "churned": 294,
+      "churn_rate": 28.71
+    },
+    {
+      "group": "25-48 months",
+      "customers": 1594,
+      "churned": 325,
+      "churn_rate": 20.39
+    },
+    {
+      "group": "49-72 months",
+      "customers": 2239,
+      "churned": 213,
+      "churn_rate": 9.51
+    }
+  ],
+  "tenure_distribution": [
+    {
+      "range": "0-5",
+      "churned": 744,
+      "stayed": 627
+    },
+    {
+      "range": "6-11",
+      "churned": 255,
+      "stayed": 443
+    },
+    {
+      "range": "12-17",
+      "churned": 191,
+      "stayed": 377
+    },
+    {
+      "range": "18-23",
+      "churned": 118,
+      "stayed": 361
+    },
+    {
+      "range": "24-29",
+      "churned": 101,
+      "stayed": 352
+    },
+    {
+      "range": "30-35",
+      "churned": 92,
+      "stayed": 331
+    },
+    {
+      "range": "36-41",
+      "churned": 79,
+      "stayed": 285
+    },
+    {
+      "range": "42-47",
+      "churned": 67,
+      "stayed": 317
+    },
+    {
+      "range": "48-53",
+      "churned": 64,
+      "stayed": 352
+    },
+    {
+      "range": "54-59",
+      "churned": 59,
+      "stayed": 345
+    },
+    {
+      "range": "60-65",
+      "churned": 36,
+      "stayed": 414
+    },
+    {
+      "range": "66-72",
+      "churned": 63,
+      "stayed": 970
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "tenure",
+      "importance": 0.3179
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "importance": 0.1908
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "importance": 0.1048
+    },
+    {
+      "feature": "Contract_Two year",
+      "importance": 0.0693
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.068
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.0605
+    },
+    {
+      "feature": "Contract_One year",
+      "importance": 0.0564
+    },
+    {
+      "feature": "InternetService_No",
+      "importance": 0.0209
+    },
+    {
+      "feature": "OnlineSecurity_Yes",
+      "importance": 0.02
+    },
+    {
+      "feature": "PaperlessBilling_Yes",
+      "importance": 0.0159
+    }
+  ]
+}

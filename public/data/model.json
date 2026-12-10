@@ -1,0 +1,306 @@
+{
+  "model": "LogisticRegression(max_iter=2000)",
+  "formula": "p = 1 / (1 + exp(-(intercept + sum(coef_i * x_i))))",
+  "intercept": -1.4655366666329281,
+  "features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender_Male",
+    "Partner_Yes",
+    "Dependents_Yes",
+    "PhoneService_Yes",
+    "MultipleLines_No phone service",
+    "MultipleLines_Yes",
+    "InternetService_Fiber optic",
+    "InternetService_No",
+    "OnlineSecurity_No internet service",
+    "OnlineSecurity_Yes",
+    "OnlineBackup_No internet service",
+    "OnlineBackup_Yes",
+    "DeviceProtection_No internet service",
+    "DeviceProtection_Yes",
+    "TechSupport_No internet service",
+    "TechSupport_Yes",
+    "StreamingTV_No internet service",
+    "StreamingTV_Yes",
+    "StreamingMovies_No internet service",
+    "StreamingMovies_Yes",
+    "Contract_One year",
+    "Contract_Two year",
+    "PaperlessBilling_Yes",
+    "PaymentMethod_Credit card (automatic)",
+    "PaymentMethod_Electronic check",
+    "PaymentMethod_Mailed check"
+  ],
+  "coefficients": {
+    "SeniorCitizen": 0.19536258390471992,
+    "tenure": -1.355817375476079,
+    "MonthlyCharges": -0.44517393320002685,
+    "TotalCharges": 0.6418107905515199,
+    "gender_Male": -0.02501844902409102,
+    "Partner_Yes": -0.026150581884798078,
+    "Dependents_Yes": -0.23184202225866216,
+    "PhoneService_Yes": -0.5229467656627402,
+    "MultipleLines_No phone service": -0.18323376742828965,
+    "MultipleLines_Yes": 0.3626795844657575,
+    "InternetService_Fiber optic": 1.1216852841962757,
+    "InternetService_No": -0.16805568631873485,
+    "OnlineSecurity_No internet service": -0.16805568631873485,
+    "OnlineSecurity_Yes": -0.3708195063537093,
+    "OnlineBackup_No internet service": -0.16805568631873485,
+    "OnlineBackup_Yes": -0.12696096755728561,
+    "DeviceProtection_No internet service": -0.16805568631873485,
+    "DeviceProtection_Yes": 0.07376440860539107,
+    "TechSupport_No internet service": -0.16805568631873485,
+    "TechSupport_Yes": -0.3297419402097131,
+    "StreamingTV_No internet service": -0.16805568631873485,
+    "StreamingTV_Yes": 0.3748804916464747,
+    "StreamingMovies_No internet service": -0.16805568631873485,
+    "StreamingMovies_Yes": 0.3476007013970718,
+    "Contract_One year": -0.7434890882206912,
+    "Contract_Two year": -1.3512252300477807,
+    "PaperlessBilling_Yes": 0.2907227996059466,
+    "PaymentMethod_Credit card (automatic)": 0.042480359700964455,
+    "PaymentMethod_Electronic check": 0.3862863604754821,
+    "PaymentMethod_Mailed check": 0.07696927243421224
+  },
+  "numeric_columns": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "scaler": {
+    "columns": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "mean": {
+      "tenure": 32.562311111111114,
+      "MonthlyCharges": 64.99931555555555,
+      "TotalCharges": 2301.83952
+    },
+    "scale": {
+      "tenure": 24.5402396436929,
+      "MonthlyCharges": 30.105965373777526,
+      "TotalCharges": 2275.383801039277
+    }
+  },
+  "categorical": [
+    {
+      "column": "gender",
+      "values": [
+        "Female",
+        "Male"
+      ],
+      "baseline": "Female",
+      "dummies": [
+        "gender_Male"
+      ]
+    },
+    {
+      "column": "Partner",
+      "values": [
+        "No",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "Partner_Yes"
+      ]
+    },
+    {
+      "column": "Dependents",
+      "values": [
+        "No",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "Dependents_Yes"
+      ]
+    },
+    {
+      "column": "PhoneService",
+      "values": [
+        "No",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "PhoneService_Yes"
+      ]
+    },
+    {
+      "column": "MultipleLines",
+      "values": [
+        "No",
+        "No phone service",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "MultipleLines_No phone service",
+        "MultipleLines_Yes"
+      ]
+    },
+    {
+      "column": "InternetService",
+      "values": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ],
+      "baseline": "DSL",
+      "dummies": [
+        "InternetService_Fiber optic",
+        "InternetService_No"
+      ]
+    },
+    {
+      "column": "OnlineSecurity",
+      "values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "OnlineSecurity_No internet service",
+        "OnlineSecurity_Yes"
+      ]
+    },
+    {
+      "column": "OnlineBackup",
+      "values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "OnlineBackup_No internet service",
+        "OnlineBackup_Yes"
+      ]
+    },
+    {
+      "column": "DeviceProtection",
+      "values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "DeviceProtection_No internet service",
+        "DeviceProtection_Yes"
+      ]
+    },
+    {
+      "column": "TechSupport",
+      "values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "TechSupport_No internet service",
+        "TechSupport_Yes"
+      ]
+    },
+    {
+      "column": "StreamingTV",
+      "values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "StreamingTV_No internet service",
+        "StreamingTV_Yes"
+      ]
+    },
+    {
+      "column": "StreamingMovies",
+      "values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "StreamingMovies_No internet service",
+        "StreamingMovies_Yes"
+      ]
+    },
+    {
+      "column": "Contract",
+      "values": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ],
+      "baseline": "Month-to-month",
+      "dummies": [
+        "Contract_One year",
+        "Contract_Two year"
+      ]
+    },
+    {
+      "column": "PaperlessBilling",
+      "values": [
+        "No",
+        "Yes"
+      ],
+      "baseline": "No",
+      "dummies": [
+        "PaperlessBilling_Yes"
+      ]
+    },
+    {
+      "column": "PaymentMethod",
+      "values": [
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+        "Electronic check",
+        "Mailed check"
+      ],
+      "baseline": "Bank transfer (automatic)",
+      "dummies": [
+        "PaymentMethod_Credit card (automatic)",
+        "PaymentMethod_Electronic check",
+        "PaymentMethod_Mailed check"
+      ]
+    }
+  ],
+  "threshold": 0.5,
+  "sample_high_risk": {
+    "customer": {
+      "gender": "Male",
+      "SeniorCitizen": 1,
+      "Partner": "Yes",
+      "Dependents": "No",
+      "tenure": 1,
+      "PhoneService": "Yes",
+      "MultipleLines": "Yes",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "No",
+      "OnlineBackup": "No",
+      "DeviceProtection": "No",
+      "TechSupport": "No",
+      "StreamingTV": "Yes",
+      "StreamingMovies": "Yes",
+      "Contract": "Month-to-month",
+      "PaperlessBilling": "Yes",
+      "PaymentMethod": "Electronic check",
+      "MonthlyCharges": 95.1,
+      "TotalCharges": 95.1
+    },
+    "expected_probability": 0.8475869278920247
+  }
+}
