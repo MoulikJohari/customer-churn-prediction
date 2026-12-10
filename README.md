@@ -2,7 +2,7 @@
 
 An ML case study that predicts whether a telecom customer will leave (churn), using the IBM Telco Customer Churn dataset. Three models are compared, and the selected **Logistic Regression** model runs entirely in the browser on a static Next.js site.
 
-**Live demo:** https://YOUR-PROJECT.vercel.app &nbsp;<!-- replace after deploying -->
+**Live demo:** https://customer-churn-prediction-one-rho.vercel.app/
 
 **Author:** Moulik Johari · Roll No. 14 · Department of Computer Engineering
 
